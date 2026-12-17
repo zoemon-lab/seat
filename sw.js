@@ -1,5 +1,5 @@
 // オフラインでも動くようにアプリ本体をキャッシュ（更新時は CACHE の番号を上げる）
-const CACHE='seatmaker-v12';
+const CACHE='seatmaker-v13';
 const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 // 新しい版を入れるときは、ブラウザの一時保存（HTTPキャッシュ）を通さずに必ずサーバーから取る
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
